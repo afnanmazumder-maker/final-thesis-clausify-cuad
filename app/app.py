@@ -192,17 +192,17 @@ STYLE = """
 
 /* input-mode toggle (radio as segmented control) */
 [data-testid="stRadio"] > div{ gap:.6rem; }
-[data-testid="stRadio"] label{
+[data-testid="stRadio"] [role="radiogroup"] label{
   background:var(--glass); border:1px solid var(--glass-brd); border-radius:12px;
   padding:.45rem 1rem !important; backdrop-filter:blur(10px); transition:.16s ease;
   color:var(--ink) !important; font-weight:600;
 }
-[data-testid="stRadio"] label:hover{ border-color:rgba(124,92,255,.6); }
-[data-testid="stRadio"] label:has(input:checked){
+[data-testid="stRadio"] [role="radiogroup"] label:hover{ border-color:rgba(124,92,255,.6); }
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){
   background:linear-gradient(100deg,rgba(124,92,255,.35),rgba(34,211,238,.25));
   border-color:rgba(124,92,255,.8); box-shadow:0 8px 24px rgba(124,92,255,.35);
 }
-[data-testid="stRadio"] label > div:first-child{ display:none; }  /* hide the dot */
+[data-testid="stRadio"] [role="radiogroup"] label > div:first-child{ display:none; }  /* hide the dot */
 
 /* plain-English line, jump link, contract view, checklist */
 .clause .pe{ margin:.45rem 0 .1rem; font-size:.9rem; color:#e9ecff; }

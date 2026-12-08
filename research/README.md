@@ -43,7 +43,7 @@ in the report.
 | `data/` | The 80/20 split as CSV |
 | `USABILITY_PROTOCOL.md` | Protocol for a small user test of the app |
 | `demo_clause.txt` | 18-clause demonstration contract (used by the app's tests) |
-| `P25301051-p3-presentation-15-slides.pptx`, `VIVA_QA*` | Presentation (with speaker notes) and viva question bank |
+| `P25301051-p3-presentation-14-slides.pptx`, `VIVA_QA*` | Presentation (with speaker notes) and viva question bank |
 
 The application lives in its own repository: **[clausify-p3-app](https://github.com/afnanmz168/clausify-p3-app)**
 (Streamlit; all four models, PDF/Word upload, highlighted contract view, risk report download,

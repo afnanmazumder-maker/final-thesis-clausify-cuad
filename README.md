@@ -2,11 +2,11 @@
 
 **Clause Detection, Category-Level Risk Prioritization and Plain-Language Explanation on CUAD**
 
-BRAC University, Department of Computer Science and Engineering
+Brac University, Department of Computer Science and Engineering
 Group ID P25301051
 
 Jerin Aktar, Afnan Mazumder, Shoyeb Hasan Sayem
-Supervisor: Utsha Kumar Roy
+Supervisor: Utsha Kumar Roy, Lecturer
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://clausify.streamlit.app)
 
@@ -59,13 +59,16 @@ Measured on a contract-level 80/20 split, 102 unseen contracts, 4,182 held-out d
 
 | Task | Result |
 |---|---|
-| Clause presence | micro-F1 0.776, accuracy 85.5% |
-| Span extraction | token-F1 0.763 |
-| End-to-end survival | 21.7% |
+| Clause presence (TF-IDF + DistilBERT ensemble) | micro-F1 0.809, accuracy 88.43% |
+| High-risk clauses found (recall-first, the app's default) | 90.3% on whole contracts, 88.6% as the app reads them |
+| Span extraction | token-F1 0.779 on a window that holds the clause |
+| End to end (right window and a good quote) | 59.6% of real clauses (first span model: 22.1%) |
 
-The thesis reports three negative results alongside these: the windowed transformer does not
-beat a TF-IDF baseline, the summarizer emits category templates rather than summarizing, and
-the configuration that wins on micro-F1 misses 37.5% of High-risk clauses while a
-configuration that finishes last on micro-F1 misses only 13.6%.
+In the first setup the windowed DistilBERT lost to a TF-IDF baseline (micro-F1 0.692 against
+0.775). It turned out to read only about half of each window. Reading the whole window, it ties
+the tuned baseline (0.797 against 0.785), and an ensemble of the two beats it (0.809). The setting
+with the best micro-F1 finds only 54.0% of High-risk clauses, so the app uses the recall-first
+setting instead. The summarizer still outputs one of 41 fixed category sentences rather than
+summarizing each clause.
 
 Full write-up in `research/project_report/`.
